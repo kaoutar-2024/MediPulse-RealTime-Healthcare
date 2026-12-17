@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - name: MediPulse
+    uid: mp
+    type: postgres
+    url: postgres:5432
+    user: viewer
+    access: proxy
+    jsonData:
+      database: mp
+      sslmode: disable
+      postgresVersion: 1600
+    secureJsonData:
+      password: view_local

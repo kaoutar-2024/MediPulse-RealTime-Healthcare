@@ -1,0 +1,458 @@
+{
+  "title": "MediPulse · Prototype universitaire non clinique",
+  "uid": "medipulse",
+  "schemaVersion": 40,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "patient",
+        "label": "Patient",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "mp"
+        },
+        "query": "SELECT DISTINCT patient FROM vitals ORDER BY patient",
+        "refresh": 1,
+        "current": {},
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Fréquence cardiaque",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bpm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT hr FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts DESC LIMIT 1",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Fréquence cardiaque · évolution",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bpm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS time,hr FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Respiration / min",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT resp FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts DESC LIMIT 1",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Respiration / min · évolution",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 6,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS time,resp FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "SpO₂",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT spo2 FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts DESC LIMIT 1",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "SpO₂ · évolution",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS time,spo2 FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Pouls",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bpm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT pulse FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts DESC LIMIT 1",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Pouls · évolution",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 18,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bpm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS time,pulse FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) ORDER BY ts",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Alertes expérimentales",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT ts,alert FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts) AND alert<>'' ORDER BY ts DESC LIMIT 30",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Historique · période sélectionnée",
+      "type": "table",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS mesures,min(hr),round(avg(hr)::numeric,1) AS moyenne,max(hr),min(spo2) AS spo2_min FROM vitals WHERE patient=${patient:sqlstring} AND $__timeFilter(ts)",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "MIT-BIH · cohorte ECG indépendante · 0 normal / 1 ventriculaire",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT record,actual,predicted,count(*) FROM beats GROUP BY 1,2,3 ORDER BY 1,2,3",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Pipeline · âge dernière réception (s)",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 6,
+        "h": 7
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT extract(epoch from now()-max(received))::float FROM vitals",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Mesures reçues / minute",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 19,
+        "w": 6,
+        "h": 7
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "mp"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "mp"
+          },
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) FROM vitals WHERE received>now()-interval '1 minute'",
+          "format": "table"
+        }
+      ]
+    }
+  ]
+}

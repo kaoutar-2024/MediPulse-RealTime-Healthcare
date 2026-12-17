@@ -10,6 +10,8 @@ with sync_playwright() as playwright:
     page.goto("http://localhost:14305/d/medipulse/monitor")
     page.get_by_text("SIM-01", exact=True).first.wait_for()
     page.wait_for_timeout(15000)
+    if page.get_by_text("No data", exact=True).count() > 2:
+        raise AssertionError("Several dashboard panels have no data")
     page.screenshot(path="evidence/dashboard.png", full_page=True)
     context.close()
     browser.close()

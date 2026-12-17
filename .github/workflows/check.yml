@@ -17,13 +17,15 @@ jobs:
           pip install playwright
           playwright install chromium
           python tests/capture.py
+          docker compose down
+          export SOURCE=bidmc
           bash install.sh full
           bash tests/full.sh
       - if: always() && hashFiles('compose.yaml') != ''
         run: |
           mkdir -p evidence
           docker compose --profile full ps -a | tee evidence/services.txt
-          docker compose --profile full logs --tail 100 > evidence/logs.txt
+          docker compose --profile full logs --tail 100 stream train source bridge kafka postgres grafana mqtt > evidence/logs.txt
       - if: always()
         uses: actions/upload-artifact@v4
         with:

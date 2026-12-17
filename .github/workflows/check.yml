@@ -1,0 +1,31 @@
+name: MediPulse
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m compileall -q . && python -m unittest discover -v
+      - if: hashFiles('compose.yaml') != ''
+        run: |
+          docker compose --profile full config -q
+          bash install.sh
+          bash tests/check.sh
+          pip install playwright
+          playwright install chromium
+          python tests/capture.py
+          bash install.sh full
+          bash tests/full.sh
+      - if: always() && hashFiles('compose.yaml') != ''
+        run: |
+          mkdir -p evidence
+          docker compose --profile full ps -a | tee evidence/services.txt
+          docker compose --profile full logs --tail 100 > evidence/logs.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence
+          path: evidence/
